@@ -1,25 +1,14 @@
+import java.util.HashMap;
+
 public class OOPS_APP {
-
-    // Static inner class to store character and its pattern
-    static class CharacterPatternMap {
-        private char character;
-        private String[] pattern;
-
-        // Constructor
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        // Getter
-        public String[] getPattern() {
-            return pattern;
-        }
-    }
 
     public static void main(String[] args) {
 
-        CharacterPatternMap O = new CharacterPatternMap('O', new String[]{
+        // Step 1: Create HashMap to store patterns
+        HashMap<Character, String[]> patternMap = new HashMap<>();
+
+        // Step 2: Add patterns
+        patternMap.put('O', new String[]{
                 "  ****  ",
                 " **  ** ",
                 "**    **",
@@ -29,7 +18,7 @@ public class OOPS_APP {
                 "  ****  "
         });
 
-        CharacterPatternMap P = new CharacterPatternMap('P', new String[]{
+        patternMap.put('P', new String[]{
                 "****** ",
                 "**   **",
                 "****** ",
@@ -39,7 +28,7 @@ public class OOPS_APP {
                 "**     "
         });
 
-        CharacterPatternMap S = new CharacterPatternMap('S', new String[]{
+        patternMap.put('S', new String[]{
                 " ******",
                 "**     ",
                 "**     ",
@@ -49,16 +38,24 @@ public class OOPS_APP {
                 "****** "
         });
 
-        String[] oPattern = O.getPattern();
-        String[] pPattern = P.getPattern();
-        String[] sPattern = S.getPattern();
+        // Step 3: Word to print
+        String word = "OOPS";
 
-        for (int i = 0; i < oPattern.length; i++) {
+        // Step 4: Loop row-wise
+        for (int i = 0; i < 7; i++) {
+
             StringBuilder line = new StringBuilder();
-            line.append(oPattern[i]).append(" ");
-            line.append(oPattern[i]).append(" ");
-            line.append(pPattern[i]).append(" ");
-            line.append(sPattern[i]);
+
+            // Step 5: Loop character-wise
+            for (char ch : word.toCharArray()) {
+                String[] pattern = patternMap.get(ch);
+
+                if (pattern != null) {
+                    line.append(pattern[i]).append(" ");
+                } else {
+                    line.append("??????? "); // fallback
+                }
+            }
 
             System.out.println(line);
         }
